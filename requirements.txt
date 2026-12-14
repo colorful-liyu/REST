@@ -1,0 +1,15 @@
+torch==2.6.0
+torchvision==0.21.0
+diffusers==0.37.0
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.2.1
+safetensors>=0.4.5
+huggingface-hub>=0.26,<1.0
+sentencepiece==0.2.0
+protobuf==3.20.3
+numpy==1.26.4
+Pillow==11.1.0
+PyYAML==6.0.2
+tqdm>=4.66
+wandb==0.19.8

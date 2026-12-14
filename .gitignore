@@ -1,0 +1,12 @@
+outputs/
+models/
+reward_ckpts/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env

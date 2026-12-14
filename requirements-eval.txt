@@ -1,0 +1,4 @@
+-r requirements.txt
+image-reward==1.5
+pkgs/hpsv2-1.2.0-py3-none-any.whl
+requests>=2.31

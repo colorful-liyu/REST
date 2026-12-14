@@ -1,0 +1,73 @@
+model_name: stabilityai/stable-diffusion-3.5-medium
+mixed_precision: bf16
+seed: 42
+wandb_project: null
+prompts: ocr
+rewards: [OCR, PickScore]
+reward_adv_weights:
+  OCR: 1.0
+  PickScore: 1.0
+validation_rewards: [PickScore]
+reward_multiplier: 100
+scale_rewards: epoch
+eval_every_n_epochs: 10
+resolution: 512
+num_train_inference_steps: 20
+num_eval_inference_steps: 40
+train_guidance_scale: 3.0
+eval_guidance_scale: 3.0
+timestep_sampling: weighted
+student_num_steps: 8
+student_timesteps: [1000.0000, 962.3857, 894.0031, 837.8547, 730.9743, 638.2401, 520.0742, 266.3297]
+student_lr: 3.e-4
+student_eval_guidance_scale: 1.0
+student_ema_decay: 0.9
+student_ema_warmup_rate: 0.01
+student_mode: 'awm'
+student_reward_multiplier: 1.0
+adv_shift: 0.5
+student_kl_beta_old: 0.2
+lora_rank: 32
+lora_alpha: 64
+num_prompts_per_epoch: 48
+num_samples_per_prompt: 24
+num_loss_targets_per_sample: 8
+num_optim_steps_per_epoch: 1
+loss_batch_size: 24
+sampling_batch_size: 48
+reward_batch_size: 12
+lr: 3.e-4
+weight_decay: 1.e-4
+beta1: 0.9
+beta2: 0.99
+ema_decay: 0.9
+ema_warmup_rate: 0.01
+save_dir: outputs/ocr_ram_8step
+max_grad_norm: 1.0
+reward_adv_normalize_by_weight_sum: true
+max_train_steps: 300
+init_from: null
+resume_from: null
+
+
+evaluation:
+  model: stabilityai/stable-diffusion-3.5-medium
+  checkpoint: null
+  adapter: lora_student_old
+  num_steps: 8
+  cfg_scale: 1.0
+  start_cfg: 0
+  end_cfg: 100
+  resolution: 512
+  mixed_precision: bf16
+  seed: 42
+  batch_size: 8
+  sigmas: [1.0, 0.9623857, 0.8940031, 0.8378547, 0.7309743, 0.6382401, 0.5200742, 0.2663297, 0.0]
+  lora_rank: 32
+  lora_alpha: 64
+  prompt_sets:
+    - name: specific
+      path: prompts/ocr/test.txt
+    - name: drawbench
+      path: prompts/drawbench/test.txt
+  output_dir: outputs/ocr_ram_8step/generation

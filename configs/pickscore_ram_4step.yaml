@@ -1,0 +1,97 @@
+model_name: stabilityai/stable-diffusion-3.5-medium
+mixed_precision: bf16
+seed: 100
+wandb_project: null
+prompts: pickscore
+rewards: [PickScore]
+validation_rewards: [PickScore]
+reward_multiplier: 1000
+scale_rewards: epoch
+eval_every_n_epochs: 100
+teacher_holdout_size: 100
+resolution: 512
+num_train_inference_steps: 20
+num_eval_inference_steps: 40
+train_guidance_scale: 2.0
+eval_guidance_scale: 2.0
+timestep_sampling: weighted
+student_mode: awm_dmd_traj
+student_num_steps: 4
+student_timesteps: [1000.0, 900.0, 750.0, 500.0]
+student_lr: 1.e-4
+student_kl_beta_old: 0.2
+student_eval_guidance_scale: 1.0
+student_ema_decay: 0.9
+student_ema_warmup_rate: 0.01
+student_reward_multiplier: 1.0
+adv_clip_max: 1.0
+adv_shift: 0.5
+dmd_student_awm_weighting: false
+amd_loss_weight: 1.0
+dmd_loss_weight: 2
+dmd_num_inference_steps: 4
+dmd_target_timesteps: [1000.0, 900.0, 750.0, 500.0]
+dmd_random_stop_idx: true
+dmd_loss_batch_size: 24
+dmd_fake_update_ratio: 6
+dmd_min_step: 20.0
+dmd_max_step: 980.0
+dmd_fake_min_step: 0.0
+dmd_fake_max_step: 999.0
+dmd_use_shifted_sigma_table: true
+dmd_generator_scheduler: euler
+dmd_fake_timestep_sampling: logit_normal
+dmd_fake_logit_mean: 0.0
+dmd_fake_logit_std: 1.0
+dmd_fake_loss_weighting: sd3
+dmd_real_adapter: old
+dmd_real_guidance_scale: 2.0
+dmd_fake_guidance_scale: 1.0
+dmd_generator_guidance_scale: 1.0
+dmd_gradient_normalization: true
+dmd_fake_lr: 3.e-5
+dmd_fake_beta1: 0.9
+dmd_fake_beta2: 0.99
+dmd_fake_weight_decay: 1.e-4
+lora_rank: 32
+lora_alpha: 64
+num_prompts_per_epoch: 48
+num_samples_per_prompt: 24
+num_loss_targets_per_sample: 8
+num_optim_steps_per_epoch: 1
+loss_batch_size: 24
+sampling_batch_size: 48
+reward_batch_size: 12
+lr: 3.e-4
+weight_decay: 1.e-4
+beta1: 0.9
+beta2: 0.99
+ema_decay: 0.9
+ema_warmup_rate: 0.01
+max_grad_norm: 1.0
+save_dir: outputs/pickscore_ram_4step
+reward_adv_normalize_by_weight_sum: true
+max_train_steps: 1000
+init_from: null
+resume_from: null
+
+
+evaluation:
+  model: stabilityai/stable-diffusion-3.5-medium
+  checkpoint: null
+  adapter: lora_student_old
+  num_steps: 4
+  cfg_scale: 1.0
+  start_cfg: 0
+  end_cfg: 100
+  resolution: 512
+  mixed_precision: bf16
+  seed: 42
+  batch_size: 8
+  sigmas: [1.0, 0.8940030336, 0.7309743166, 0.5200741291, 0.0]
+  lora_rank: 32
+  lora_alpha: 64
+  prompt_sets:
+    - name: drawbench
+      path: prompts/drawbench/test.txt
+  output_dir: outputs/pickscore_ram_4step/generation

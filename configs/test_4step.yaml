@@ -1,0 +1,17 @@
+evaluation:
+  model: stabilityai/stable-diffusion-3.5-medium
+  checkpoint: null
+  adapter: lora_student_old
+  num_steps: 4
+  cfg_scale: 1.0
+  resolution: 512
+  mixed_precision: bf16
+  seed: 42
+  batch_size: 8
+  sigmas: [1.0, 0.8940030336, 0.7309743166, 0.5200741291, 0.0]
+  lora_rank: 32
+  lora_alpha: 64
+  prompt_sets:
+    - name: drawbench
+      path: prompts/drawbench/test.txt
+  output_dir: outputs/test4
