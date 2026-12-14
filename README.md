@@ -2,9 +2,9 @@
 
 Joint RAM teacher and 8/4-step student training for SD3.5 Medium, with image generation and reward scoring.
 
-## Anonymous review archive
+## Prepare the repository
 
-Two large files are stored as binary parts to fit the review service's per-file limit. Before installation or evaluation, restore them with:
+Two large files are stored as binary parts in this repository. Before installation or evaluation, restore them with:
 
 ```bash
 python restore_large_files.py
@@ -42,7 +42,9 @@ Training defaults to 8 GPUs. Set `REST_NUM_PROCESSES` to change the process coun
 
 ## Test trained models
 
-Place the Student EMA LoRA weights at:
+Download the [pretrained checkpoints](ckpt/README.md) and follow the instructions there to run the released `.bin` files directly.
+
+For adapters in SafeTensors format, place the Student EMA LoRA weights at:
 
 ```text
 models/rest-8step/adapter_model.safetensors
